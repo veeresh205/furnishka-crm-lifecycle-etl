@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furnishka | CRM Lifecycle Dashboard</title>
+<style>
+:root {
+    --navy:#172554;
+    --blue:#2563eb;
+    --bg:#f4f7fb;
+    --text:#172033;
+    --muted:#64748b;
+    --border:#e5eaf2;
+    --white:#fff;
+    --green:#059669;
+    --red:#dc2626;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header {
+    background:var(--navy);
+    color:white;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.brand { font-size:23px;font-weight:800;letter-spacing:1px; }
+.header-right { font-size:13px;color:#cbd5e1; }
+.container { max-width:1450px;margin:auto;padding:30px 4%; }
+.heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+h1 { margin:0;font-size:29px; }
+.subtitle { color:var(--muted);margin-top:8px; }
+button,select,input { font:inherit; }
+button {
+    border:0;
+    border-radius:8px;
+    padding:11px 17px;
+    cursor:pointer;
+    font-weight:650;
+    transition:.2s;
+}
+button:hover { opacity:.88;transform:translateY(-1px); }
+.primary { background:var(--blue);color:white; }
+.secondary { background:#e8eef8;color:#1e293b; }
+.danger { background:#fee2e2;color:#991b1b; }
+.success { background:#dcfce7;color:#166534; }
+button:disabled { opacity:.55;cursor:not-allowed; }
+.cards {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin:25px 0;
+}
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:21px;
+    box-shadow:0 3px 12px #0f172a08;
+}
+.card-label { color:var(--muted);font-size:14px; }
+.card-value { font-size:30px;font-weight:800;margin-top:12px;color:var(--blue); }
+.card-icon { float:right;font-size:23px; }
+.tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:25px 0 18px;
+}
+.tab { background:#e7edf7;color:#334155; }
+.tab.active { background:var(--blue);color:white; }
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 3px 12px #0f172a08;
+}
+.panel h2 { margin:0 0 8px;font-size:21px; }
+.panel p { color:var(--muted); }
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:18px 0;
+}
+input,select {
+    padding:11px 13px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    min-width:180px;
+    background:white;
+}
+input:focus,select:focus { outline:2px solid #bfdbfe;border-color:var(--blue); }
+.table-wrap { overflow-x:auto;margin-top:16px; }
+table { width:100%;border-collapse:collapse;min-width:650px; }
+th,td {
+    padding:13px 12px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    vertical-align:top;
+}
+th { background:#f8fafc;color:#475569;font-weight:700; }
+tr:hover td { background:#f8fafc; }
+.badge {
+    display:inline-block;
+    border-radius:20px;
+    padding:5px 10px;
+    background:#e0e7ff;
+    color:#3730a3;
+    font-size:12px;
+}
+.notice {
+    display:none;
+    padding:13px 16px;
+    border-radius:9px;
+    margin:16px 0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.notice.ok { display:block;background:#dcfce7;color:#166534; }
+.notice.error { display:block;background:#fee2e2;color:#991b1b; }
+.notice.info { display:block;background:#dbeafe;color:#1e40af; }
+.section { display:none; }
+.section.active { display:block; }
+.queue-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:13px;
+}
+.queue-card {
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:10px;
+    background:#fff;
+}
+.queue-card strong { display:block;margin-bottom:8px; }
+.queue-count { font-size:26px;color:var(--blue);font-weight:800; }
+.bar-row {
+    display:grid;
+    grid-template-columns:minmax(100px,180px) 1fr 45px;
+    gap:12px;
+    align-items:center;
+    margin:14px 0;
+    font-size:13px;
+}
+.bar {
+    height:12px;
+    background:#e8eef8;
+    border-radius:20px;
+    overflow:hidden;
+}
+.bar-fill { height:100%;background:var(--blue);border-radius:20px; }
+.empty { text-align:center;color:var(--muted);padding:35px; }
+.small { color:var(--muted);font-size:12px; }
+footer { text-align:center;padding:25px;color:var(--muted);font-size:13px; }
+@media(max-width:900px) {
+    .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:550px) {
+    .cards { grid-template-columns:1fr 1fr;gap:9px; }
+    .card { padding:14px; }
+    .card-value { font-size:24px; }
+    h1 { font-size:23px; }
+    .container { padding:22px 4%; }
+    .panel { padding:16px; }
+    input,select { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">FURNISHKA</div>
+    <div class="header-right">CRM LIFECYCLE MANAGEMENT SYSTEM</div>
+</header>
+
+<main class="container">
+    <div class="heading">
+        <div>
+            <h1>CRM Lifecycle Dashboard</h1>
+            <div class="subtitle">Manage leads, monitor scores and understand team performance.</div>
+        </div>
+        <button class="primary" id="runButton" onclick="runETL()">▶ Run ETL Pipeline</button>
+    </div>
+
+    <div id="message" class="notice"></div>
+
+    <section class="cards">
+        <div class="card"><span class="card-icon">👥</span><div class="card-label">Total Leads</div><div class="card-value" id="totalLeads">—</div></div>
+        <div class="card"><span class="card-icon">📅</span><div class="card-label">Activities</div><div class="card-value" id="totalActivities">—</div></div>
+        <div class="card"><span class="card-icon">💼</span><div class="card-label">Opportunities</div><div class="card-value" id="totalOpportunities">—</div></div>
+        <div class="card"><span class="card-icon">📦</span><div class="card-label">Orders</div><div class="card-value" id="totalOrders">—</div></div>
+        <div class="card"><span class="card-icon">🎫</span><div class="card-label">Support Tickets</div><div class="card-value" id="totalTickets">—</div></div>
+        <div class="card"><span class="card-icon">⚠️</span><div class="card-label">Rejected Records</div><div class="card-value" id="totalRejects">—</div></div>
+        <div class="card"><span class="card-icon">🏢</span><div class="card-label">Teams</div><div class="card-value" id="totalTeams">—</div></div>
+        <div class="card"><span class="card-icon">📊</span><div class="card-label">Average Lead Score</div><div class="card-value" id="averageScore">—</div></div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="leads">Leads</button>
+        <button class="tab" data-tab="queues">Team Queues</button>
+        <button class="tab" data-tab="analytics">Analytics</button>
+        <button class="tab" data-tab="rejects">Rejected Records</button>
+    </nav>
+
+    <section id="overview" class="section active">
+        <div class="panel">
+            <h2>Pipeline Control Center</h2>
+            <p>Run the ETL pipeline to extract, clean, score and route your CRM records.</p>
+            <button class="primary" onclick="runETL()">Run Pipeline Now</button>
+            <button class="secondary" onclick="refreshAll()">Refresh Dashboard</button>
+            <div id="pipelineStatus" class="notice info">Pipeline status: Checking...</div>
+        </div>
+        <div class="panel">
+            <h2>Lifecycle Distribution</h2>
+            <p>Number of leads grouped by lifecycle stage.</p>
+            <div id="lifecycleChart"><div class="empty">Run the pipeline to load analytics.</div></div>
+        </div>
+        <div class="panel">
+            <h2>Team Distribution</h2>
+            <p>Understand how leads are distributed across teams.</p>
+            <div id="teamChart"><div class="empty">No analytics available yet.</div></div>
+        </div>
+    </section>
+
+    <section id="leads" class="section">
+        <div class="panel">
+            <h2>Lead Management</h2>
+            <p>Search and filter cleaned leads and inspect their scores and assigned teams.</p>
+            <div class="toolbar">
+                <input id="leadSearch" placeholder="Search name, email, company or ID">
+                <select id="teamFilter"><option value="">All teams</option></select>
+                <button class="primary" onclick="loadLeads()">Search</button>
+                <button class="secondary" onclick="resetLeadFilters()">Reset</button>
+            </div>
+            <div id="leadCount" class="small"></div>
+            <div id="leadTable" class="table-wrap"><div class="empty">Load the pipeline to view leads.</div></div>
+        </div>
+    </section>
+
+    <section id="queues" class="section">
+        <div class="panel">
+            <h2>Team Work Queues</h2>
+            <p>View the leads assigned to each team by the lifecycle routing engine.</p>
+            <div id="queueCards" class="queue-grid"><div class="empty">No team queues loaded.</div></div>
+        </div>
+    </section>
+
+    <section id="analytics" class="section">
+        <div class="panel">
+            <h2>CRM Analytics</h2>
+            <p>Lead score and distribution insights based on processed records.</p>
+            <div id="analyticsContent"><div class="empty">Run the ETL pipeline to see analytics.</div></div>
+        </div>
+    </section>
+
+    <section id="rejects" class="section">
+        <div class="panel">
+            <h2>Rejected Records</h2>
+            <p>Records excluded during cleaning, including invalid dates and orphan records.</p>
+            <div id="rejectTable" class="table-wrap"><div class="empty">No rejected records loaded.</div></div>
+        </div>
+    </section>
+</main>
+
+<footer>Furnishka CRM Lifecycle ETL · Powered by FastAPI and SQLite</footer>
+
+<script>
+const API = "http://127.0.0.1:8001/api";
+
+function showMessage(text, type="info") {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "notice " + type;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function value(id, v) {
+    document.getElementById(id).textContent =
+        v === null || v === undefined ? "—" : v;
+}
+
+async function api(path, options={}) {
+    const response = await fetch(API + path, options);
+    let data;
+    try { data = await response.json(); }
+    catch { data = {}; }
+
+    if (!response.ok) {
+        const detail = data.detail;
+        throw new Error(
+            typeof detail === "string" ? detail :
+            detail ? JSON.stringify(detail) : "Request failed (" + response.status + ")"
+        );
+    }
+    return data;
+}
+
+function escapeHTML(input) {
+    return String(input ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+}
+
+function makeTable(rows) {
+    if (!rows || rows.length === 0) {
+        return '<div class="empty">No records found.</div>';
+    }
+
+    const columns = Object.keys(rows[0]);
+    return `<div class="table-wrap"><table>
+        <thead><tr>${columns.map(c => `<th>${escapeHTML(c.replaceAll("_"," "))}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row => `<tr>${columns.map(c => `<td>${escapeHTML(row[c])}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`;
+}
+
+function drawBars(elementId, data) {
+    const el = document.getElementById(elementId);
+    const entries = Object.entries(data || {});
+    if (!entries.length) {
+        el.innerHTML = '<div class="empty">No distribution data available.</div>';
+        return;
+    }
+    const max = Math.max(...entries.map(x => Number(x[1]) || 0), 1);
+    el.innerHTML = entries.map(([name,count]) => `
+        <div class="bar-row">
+            <span>${escapeHTML(name)}</span>
+            <div class="bar"><div class="bar-fill" style="width:${Math.max(0,Number(count)/max*100)}%"></div></div>
+            <strong>${escapeHTML(count)}</strong>
+        </div>
+    `).join("");
+}
+
+async function loadOverview() {
+    const data = await api("/overview");
+    value("totalLeads",data.total_leads);
+    value("totalActivities",data.total_activities);
+    value("totalOpportunities",data.total_opportunities);
+    value("totalOrders",data.total_orders);
+    value("totalTickets",data.total_tickets);
+    value("totalRejects",data.rejected_records);
+    value("totalTeams",data.teams);
+}
+
+async function loadStatus() {
+    const data = await api("/pipeline-status");
+    const el = document.getElementById("pipelineStatus");
+    el.className = "notice " + (data.status === "completed" ? "ok" : "info");
+    el.textContent = "Pipeline status: " + data.status + " — " + data.message;
+}
+
+async function loadAnalytics() {
+    const data = await api("/analytics");
+    value("averageScore",data.average_lead_score ?? "—");
+    drawBars("teamChart",data.team_distribution);
+    drawBars("lifecycleChart",data.lifecycle_distribution);
+
+    document.getElementById("analyticsContent").innerHTML = `
+        <h3>Average Lead Score: ${escapeHTML(data.average_lead_score ?? "Not available")}</h3>
+        <h3>Team Distribution</h3>
+        ${Object.entries(data.team_distribution || {}).map(([k,v]) => `<p>${escapeHTML(k)}: <strong>${escapeHTML(v)}</strong></p>`).join("")}
+        <h3>Lifecycle Distribution</h3>
+        ${Object.entries(data.lifecycle_distribution || {}).map(([k,v]) => `<p>${escapeHTML(k)}: <strong>${escapeHTML(v)}</strong></p>`).join("")}
+    `;
+}
+
+async function loadLeads() {
+    const search = document.getElementById("leadSearch").value;
+    const team = document.getElementById("teamFilter").value;
+    const params = new URLSearchParams({search,team,limit:"1000"});
+
+    const data = await api("/leads?" + params.toString());
+    document.getElementById("leadCount").textContent =
+        "Showing " + data.leads.length + " of " + data.total + " matching leads";
+    document.getElementById("leadTable").innerHTML = makeTable(data.leads);
+
+    const select = document.getElementById("teamFilter");
+    const current = select.value;
+    const teams = [...new Set(data.leads.map(x => x.team).filter(Boolean))];
+
+    // Preserve the selected team; options are populated by the full queue list.
+    if (current && ![...select.options].some(o => o.value === current)) {
+        select.value = "";
+    }
+}
+
+function resetLeadFilters() {
+    document.getElementById("leadSearch").value = "";
+    document.getElementById("teamFilter").value = "";
+    loadLeads().catch(e => showMessage(e.message,"error"));
+}
+
+async function loadQueues() {
+    const data = await api("/queues");
+    const el = document.getElementById("queueCards");
+
+    if (!data.queues.length) {
+        el.innerHTML = '<div class="empty">No team queues found.</div>';
+        return;
+    }
+
+    el.innerHTML = data.queues.map(q => `
+        <div class="queue-card">
+            <strong>${escapeHTML(q.team)}</strong>
+            <div class="queue-count">${escapeHTML(q.lead_count)}</div>
+            <span class="small">Assigned leads</span>
+            <br><br>
+            <button class="secondary" onclick="openTeam('${escapeHTML(q.team).replaceAll("'","&#39;")}')">View leads</button>
+        </div>
+    `).join("");
+
+    const select = document.getElementById("teamFilter");
+    const previous = select.value;
+    select.innerHTML = '<option value="">All teams</option>' +
+        data.queues.map(q => `<option value="${escapeHTML(q.team)}">${escapeHTML(q.team)}</option>`).join("");
+    select.value = previous;
+}
+
+function openTeam(team) {
+    document.querySelector('[data-tab="leads"]').click();
+    document.getElementById("teamFilter").value = team;
+    loadLeads().catch(e => showMessage(e.message,"error"));
+}
+
+async function loadRejects() {
+    const data = await api("/rejects");
+    document.getElementById("rejectTable").innerHTML = makeTable(data.records);
+}
+
+async function refreshAll() {
+    try {
+        await loadOverview();
+        await loadStatus();
+        await loadAnalytics();
+        await loadLeads();
+        await loadQueues();
+        await loadRejects();
+        showMessage("Dashboard data refreshed successfully.","ok");
+    } catch (error) {
+        showMessage(error.message,"error");
+    }
+}
+
+async function runETL() {
+    const button = document.getElementById("runButton");
+    button.disabled = true;
+    button.textContent = "⏳ Running pipeline...";
+    showMessage("Running your CRM ETL pipeline. Please wait...","info");
+
+    try {
+        const result = await api("/run-etl",{method:"POST"});
+        showMessage(result.message + "\n\n" + (result.output || ""),"ok");
+        await refreshAll();
+    } catch (error) {
+        showMessage("Pipeline execution failed:\n" + error.message,"error");
+        try { await loadStatus(); } catch {}
+    } finally {
+        button.disabled = false;
+        button.textContent = "▶ Run ETL Pipeline";
+    }
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click",() => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.tab).classList.add("active");
+    });
+});
+
+refreshAll();
+</script>
+</body>
+</html>
