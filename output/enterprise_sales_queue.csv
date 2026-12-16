@@ -1,0 +1,5 @@
+lead_id,first_name,last_name,email,phone,company,company_size,industry,country,source,lead_status,created_date,owner,lead_score,lifecycle_stage,team,priority,reason
+L0217,Aarav,Mehta,aarav.mehta@nova-works-63.example.com,6325551606,Nova Works 63,1200.0,Healthcare,India,Referral,Qualified,2026-03-19,m.chen,65,Opportunity,Enterprise Sales,P1,Open opportunity from enterprise account
+L0226,Isha,Kapoor,isha.kapoor@nova-mobility-85.example.com,7975551067,Nova Mobility 85,3000.0,Software,United States,Outbound,Qualified,2026-06-02,,51,Opportunity,Enterprise Sales,P1,Open opportunity from enterprise account
+L0063,Olivia,Roy,olivia.roy@bright-foods-72.example.com,,Bright Foods 72,650.0,Retail,India,Referral,Qualified,2026-07-03,k.dsouza,69,Opportunity,Enterprise Sales,P1,Open opportunity from enterprise account
+L0223,Hana,Das,hana.das@summit-finance-75.example.com,2105558682,Summit Finance 75,650.0,Education,United Kingdom,Partner,Qualified,2026-08-14,,61,Opportunity,Enterprise Sales,P1,Open opportunity from enterprise account

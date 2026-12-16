@@ -1,0 +1,8 @@
+lead_id,first_name,last_name,email,phone,company,company_size,industry,country,source,lead_status,created_date,owner,lead_score,lifecycle_stage,team,priority,reason
+L0134,Hana,Patel,hana.patel@bright-works-57.example.com,,Bright Works 57,12.0,Manufacturing,Germany,Trade Show,Lost,2025-08-16,k.dsouza,29,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0110,Maya,Garcia,maya.garcia@blue-logistics-89.example.com,919865938669,Blue Logistics 89,25.0,Retail,India,Webinar,Lost,2025-08-18,,23,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0183,Emma,Fox,emma.fox@nova-finance-35.example.com,,Nova Finance 35,150.0,Education,United States,Partner,Lost,2025-08-29,,25,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0025,Zara,Walker,zara.walker@zen-labs-30.example.com,,Zen Labs 30,650.0,Retail,United States,Partner,Lost,2025-11-02,k.dsouza,4,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0061,Emma,Singh,emma.singh@cedar-works-49.example.com,8995559835,Cedar Works 49,400.0,Financial Services,India,Webinar,Lost,2025-11-06,s.ali,6,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0072,Hana,Fox,hana.fox@summit-works-14.example.com,,Summit Works 14,40.0,Retail,United States,Paid Search,Lost,2026-02-18,s.ali,10,Lost,Win-back,P2,Previously lost lead eligible for win-back
+L0221,Noah,Rossi,noah.rossi@bright-mobility-42.example.com,,Bright Mobility 42,150.0,Retail,Uae,Webinar,Lost,2026-07-29,a.rao,2,Lost,Win-back,P2,Previously lost lead eligible for win-back

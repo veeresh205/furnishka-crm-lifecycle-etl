@@ -1,0 +1,12 @@
+
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+
+# Original assignment input data
+data/raw/
+
+# Local database
+output/*.db

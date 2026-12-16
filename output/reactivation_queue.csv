@@ -1,0 +1,41 @@
+lead_id,first_name,last_name,email,phone,company,company_size,industry,country,source,lead_status,created_date,owner,lead_score,lifecycle_stage,team,priority,reason
+L0201,Liam,Kapoor,liam.kapoor@cedar-retail-63.example.com,919890956358,Cedar Retail 63,250.0,Financial Services,United Kingdom,Webinar,Disqualified,2025-08-07,s.ali,23,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0099,Priya,Mehta,priya.mehta@north-logistics-51.example.com,919883774469,North Logistics 51,3000.0,Retail,India,Referral,Disqualified,2025-09-04,,8,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0097,Liam,Müller,liam.muller@orbit-logistics-34.example.com,,Orbit Logistics 34,80.0,Software,India,Website,Disqualified,2026-01-23,s.ali,7,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0215,Dev,Garcia,dev.garcia@zen-finance-35.example.com,,Zen Finance 35,25.0,Software,United States,Trade Show,Disqualified,2026-03-08,s.ali,15,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0216,Nina,Brown,nina.brown@orbit-systems-82.example.com,919892466364,Orbit Systems 82,1200.0,Financial Services,United Kingdom,Webinar,Disqualified,2026-04-07,k.dsouza,17,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0151,Dev,Nguyen,dev.nguyen@pioneer-studio-54.example.com,,Pioneer Studio 54,25.0,Retail,India,Webinar,Disqualified,2026-05-08,,25,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0087,Sofia,Roy,sofia.roy@north-retail-95.example.com,2455551201,North Retail 95,,Financial Services,United Kingdom,Webinar,Disqualified,2026-05-09,a.rao,8,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0210,Emma,Brown,emma.brown@north-works-87.example.com,919834064874,North Works 87,250.0,Manufacturing,India,Website,Disqualified,2026-05-27,s.ali,25,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0034,Sofia,Iyer,sofia.iyer@zen-works-68.example.com,919816095815,Zen Works 68,,Financial Services,United States,Outbound,Disqualified,2026-05-30,m.chen,23,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0199,Isha,Fox,isha.fox@bright-studio-37.example.com,9255553514,Bright Studio 37,40.0,Software,United States,Trade Show,Disqualified,2026-06-05,s.ali,23,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0230,Kabir,Das,kabir.das@zen-systems-44.example.com,,Zen Systems 44,40.0,Software,United Kingdom,Trade Show,Disqualified,2026-07-30,a.rao,8,Disqualified,Reactivation,P3,Lead previously marked disqualified
+L0146,Kabir,Mehta,kabir.mehta@blue-retail-59.example.com,,Blue Retail 59,25.0,Financial Services,United States,Webinar,New,2026-08-23,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0159,Hana,Mehta,hana.mehta@cedar-retail-74.example.com,,Cedar Retail 74,40.0,Healthcare,India,Trade Show,New,2026-09-03,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0206,Sofia,Costa,sofia.costa@orbit-health-15.example.com,,Orbit Health 15,40.0,Healthcare,United Kingdom,Trade Show,New,2026-09-06,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0208,Chloe,Sharma,chloe.sharma@north-labs-96.example.com,5565556770,North Labs 96,150.0,Education,Uae,Webinar,New,2026-09-08,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0086,Lucas,Garcia,lucas.garcia@blue-finance-55.example.com,919880310522,Blue Finance 55,150.0,Manufacturing,United States,Website,New,2026-09-09,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0127,Arjun,Khan,arjun.khan@orbit-labs-23.example.com,,Orbit Labs 23,3000.0,Software,United States,Outbound,New,2026-09-10,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0042,Chloe,Mehta,chloe.mehta@north-mobility-95.example.com,,North Mobility 95,250.0,Healthcare,United Kingdom,Partner,New,2026-09-11,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0193,Isha,Roy,isha.roy@pioneer-retail-12.example.com,,Pioneer Retail 12,400.0,Financial Services,India,Partner,New,2026-09-18,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0167,Hana,Roy,hana.roy@pioneer-labs-59.example.com,,Pioneer Labs 59,3000.0,Retail,India,Outbound,New,2026-09-18,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0011,Liam,Costa,liam.costa@bright-works-24.example.com,5885556363,Bright Works 24,12.0,Financial Services,United Kingdom,Referral,New,2026-09-19,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
+L8503,Bad,Email3,,,Test Co,10.0,Retail,India,Trade Show,New,2026-09-23,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0236,Sofia,Brown,sofia.brown@apex-labs-94.example.com,,Apex Labs 94,150.0,Software,India,Partner,New,2026-09-26,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0225,Emma,Garcia,emma.garcia@orbit-logistics-57.example.com,,Orbit Logistics 57,250.0,Education,India,Website,New,2026-09-28,a.rao,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0014,Kabir,Khan,kabir.khan@cedar-labs-94.example.com,,Cedar Labs 94,1200.0,Education,Uae,Referral,New,2026-10-01,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0198,Dev,Kapoor,dev.kapoor@pioneer-works-59.example.com,3355556021,Pioneer Works 59,150.0,Healthcare,United Kingdom,Referral,New,2026-10-06,a.rao,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0004,Omar,Costa,omar.costa@summit-systems-21.example.com,2395558711,Summit Systems 21,25.0,Retail,United States,Referral,New,2026-10-13,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0028,Kabir,Singh,kabir.singh@nova-mobility-49.example.com,,Nova Mobility 49,,Manufacturing,United States,Trade Show,New,2026-10-14,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0101,Arjun,Roy,arjun.roy@pioneer-mobility-87.example.com,3235558357,Pioneer Mobility 87,3000.0,Healthcare,United States,Outbound,New,2026-10-18,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0024,Priya,Sharma,priya.sharma@blue-finance-8.example.com,5835558056,Blue Finance 8,150.0,Retail,Uae,Partner,New,2026-10-19,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0188,Liam,Brown,liam.brown@cedar-finance-95.example.com,3235559943,Cedar Finance 95,400.0,Healthcare,India,Trade Show,New,2026-10-20,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0238,Emma,Das,emma.das@pioneer-finance-4.example.com,919829539994,Pioneer Finance 4,650.0,Financial Services,United Kingdom,Outbound,New,2026-10-21,s.ali,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0149,Ethan,Kapoor,ethan.kapoor@orbit-studio-20.example.com,,Orbit Studio 20,3000.0,Manufacturing,India,Website,New,2026-10-26,k.dsouza,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0137,Isha,Brown,isha.brown@orbit-retail-31.example.com,4115554755,Orbit Retail 31,80.0,Manufacturing,United States,Webinar,New,2026-10-29,a.rao,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0235,Olivia,Rossi,olivia.rossi@bright-studio-78.example.com,919816767531,Bright Studio 78,25.0,Manufacturing,Uae,Outbound,New,2026-10-29,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0067,Maya,Smith,maya.smith@cedar-foods-49.example.com,2575551154,Cedar Foods 49,1200.0,Retail,United States,Trade Show,New,2026-10-30,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0043,Maya,Iyer,maya.iyer@summit-logistics-26.example.com,,Summit Logistics 26,12.0,Manufacturing,United Kingdom,Referral,New,2026-11-07,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0155,Lucas,Costa,lucas.costa@apex-mobility-12.example.com,,Apex Mobility 12,25.0,Financial Services,Uae,Partner,New,2026-11-08,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0231,Hana,Walker,hana.walker@nova-mobility-79.example.com,5095552435,Nova Mobility 79,250.0,Healthcare,India,Outbound,New,2026-11-09,,0,Dormant,Reactivation,P3,No valid recorded engagement
+L0002,Priya,Fox,priya.fox@summit-finance-27.example.com,919877834855,Summit Finance 27,150.0,Retail,United States,Website,New,2026-11-11,m.chen,0,Dormant,Reactivation,P3,No valid recorded engagement
